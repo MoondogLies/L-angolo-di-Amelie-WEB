@@ -212,7 +212,7 @@ const eventiCinema = [
     ospiti: '',
     immagine: 'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
     immagini: [],
-    video: '',
+    video: 'apostcardfromrome.mp4',
     zoomVideo: 1.35,
     videoPoster: 'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
     supporto: '',
