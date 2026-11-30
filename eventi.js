@@ -201,26 +201,24 @@ const eventiCinema = [
     'altri loghi': ['citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png', 'icm.jpeg'],
     rassegna: 'Il favoloso cinema di Amélie',
   },
-  /*
   {
     tipo: 'film',
-    titolo: 'ESCAPE NET',
-    regia: 'Dzintars Dreibergs',
+    titolo: 'A POSTCARD FROM ROME',
+    regia: 'Elza Gauja',
     paese: 'Lettonia',
     data: '2027-04-16',
     ora: '21:00',
-    descrizione: 'Ispirato a eventi reali, il film è ambientato nella Lettonia dell\'era stalinista e racconta la nascita della leggendaria squadra femminile di pallacanestro TTT Riga. La protagonista è una giovane donna (interpretata da Agnese Budovska) che vede nello sport la sua unica opportunità per viaggiare all\'estero, attraversare la Cortina di ferro e riunirsi con il fratello rifugiato in esilio.',
+    descrizione: 'Ernests (70 anni) e Alvine (64), due impiegati postali sposati, hanno sviluppato un piano per vincere un viaggio a Roma, ma la rapida progressione della malattia di Alzheimer di Alvine complica il loro piano.',
     ospiti: '',
-    immagine: 'https://m.media-amazon.com/images/M/MV5BNzkzOTMxYzItMjMxMS00ODgwLThjZGUtM2E1YzFjOTEwMDkzXkEyXkFqcGc@._V1_.jpg',
+    immagine: 'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
     immagini: [],
-    video: 'escapenet.mp4',
+    video: '',
     zoomVideo: 1.35,
-    videoPoster: 'https://m.media-amazon.com/images/M/MV5BNzkzOTMxYzItMjMxMS00ODgwLThjZGUtM2E1YzFjOTEwMDkzXkEyXkFqcGc@._V1_.jpg',
+    videoPoster: 'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
     supporto: '',
     'altri loghi': ['citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png', 'icm.jpeg'],
     rassegna: 'Il favoloso cinema di Amélie',
   }
-*/
 ];
 
 const eventiMusica = [];
