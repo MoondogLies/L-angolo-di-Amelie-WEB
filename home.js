@@ -200,11 +200,15 @@ function update(dragOffset=0){
       card.destinazioneX=desktopX; // dove arriverà la card: serve al colore del titolo
       return;
     }
-    if(Math.abs(offset)>2){card.classList.add('hidden');card.style.transform=`translate(-50%,-50%) translateX(${x}px) scale(.55)`;return;}
+    // Posizione continua (in card) rispetto al centro: durante il trascinamento scala, profondità
+    // e rotazione cambiano gradualmente, così le card possono scorrere una dopo l'altra senza scatti
+    const pos=offset+dragOffset/step;
+    const distanza=Math.abs(pos);
+    if(distanza>2.5){card.classList.add('hidden');card.style.transform=`translate(-50%,-50%) translateX(${x}px) scale(.55)`;return;}
     card.classList.remove('hidden');
-    const scale=offset===0 ? 1 : (Math.abs(offset)===1 ? .8 : .6);
-    const z=-Math.abs(offset)*160;
-    const rot=riduciMovimento.matches ? 0 : offset*-6;
+    const scale=Math.max(.55,distanza<=1 ? 1-.2*distanza : .8-.2*(distanza-1));
+    const z=-distanza*160;
+    const rot=riduciMovimento.matches ? 0 : pos*-6;
     card.style.transform=`translate(-50%,-50%) translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
   });
   if(desktop && isDragging) sincronizzaVideoHover();
@@ -225,7 +229,10 @@ function move(direction){
 document.getElementById('prevBtn').addEventListener('click',()=>move(-1));
 document.getElementById('nextBtn').addEventListener('click',()=>move(1));
 
-let isDragging=false,startX=0,currentX=0,dragOffset=0,hasMoved=false,inizioTrascinamento=0,puntatoreAttivo=null;
+let isDragging=false,startX=0,currentX=0,dragOffset=0,hasMoved=false,puntatoreAttivo=null;
+// Ultime posizioni del dito (circa 100 ms): danno la velocità al rilascio per lo slancio
+let campioni=[];
+let indiceInizioTrascinamento=0;
 // Pointer Events: un solo gestore per mouse, dita e penna
 function iniziaTrascinamento(evento){
   if(expandedIndex!==null) return;
@@ -243,7 +250,8 @@ function iniziaTrascinamento(evento){
   if(desktopCarousel.matches) sincronizzaVideoHover();
   startX=evento.clientX;
   currentX=startX;dragOffset=0;
-  inizioTrascinamento=performance.now();
+  campioni=[{x:startX,t:performance.now()}];
+  indiceInizioTrascinamento=currentIndex;
   carouselZone.classList.add('dragging');
 }
 // Oltre la prima o l'ultima card il carosello segue il dito sempre meno, fino a un quarto di card:
@@ -257,6 +265,14 @@ function resistenzaAiBordi(distanza){
 function trascina(evento){
   if(!isDragging || evento.pointerId!==puntatoreAttivo) return;
   currentX=evento.clientX;
+  const adesso=performance.now();
+  campioni.push({x:currentX,t:adesso});
+  while(campioni.length>2 && adesso-campioni[0].t>100) campioni.shift();
+  // Swipe continuo (solo mobile): superata metà card, la successiva diventa quella di riferimento
+  // e il gesto prosegue da lì, così con un solo trascinamento si scorrono più card
+  const passo=getStep();
+  if(!desktopCarousel.matches) while(currentX-startX<-passo/2 && currentIndex<eventi.length-1){currentIndex++;startX-=passo;}
+  if(!desktopCarousel.matches) while(currentX-startX>passo/2 && currentIndex>0){currentIndex--;startX+=passo;}
   dragOffset=resistenzaAiBordi(currentX-startX);
   if(!hasMoved && Math.abs(dragOffset)>5){
     hasMoved=true;
@@ -271,12 +287,24 @@ function terminaTrascinamento(evento){
   isDragging=false;
   puntatoreAttivo=null;
   carouselZone.classList.remove('dragging');
-  const soglia=getStep()/3;
-  // Un colpetto veloce basta, anche se corto (velocità in px/ms)
-  const velocita=Math.abs(dragOffset)/Math.max(1,performance.now()-inizioTrascinamento);
-  const lancio=Math.abs(dragOffset)>30 && velocita>0.11;
-  if((dragOffset<-soglia || (lancio && dragOffset<0)) && currentIndex<eventi.length-1){currentIndex++;}
-  else if((dragOffset>soglia || (lancio && dragOffset>0)) && currentIndex>0){currentIndex--;}
+  const passo=getStep();
+  // Velocità degli ultimi 100 ms (px/ms): conta come si lascia andare, non tutto il gesto
+  const primo=campioni[0],ultimo=campioni[campioni.length-1];
+  const ritardo=primo && ultimo && performance.now()-ultimo.t<80 ? ultimo.t-primo.t : 0;
+  const velocita=ritardo>0 ? (ultimo.x-primo.x)/ritardo : 0;
+  // Slancio (solo mobile): un colpo veloce porta avanti di più card (max 4 oltre al trascinamento)
+  const slancio=desktopCarousel.matches ? 0 : Math.max(-4*passo,Math.min(4*passo,velocita*180));
+  // Spostamento dell'intero gesto (dalla card di partenza), più lo slancio
+  const spostamento=(indiceInizioTrascinamento-currentIndex)*passo+dragOffset;
+  const proiezione=spostamento+slancio;
+  // Basta un terzo di card per passare alla successiva
+  let passi=Math.sign(proiezione)*Math.floor(Math.abs(proiezione)/passo+2/3);
+  // Un colpetto veloce basta, anche se corto
+  if(passi===0 && Math.abs(spostamento)>30 && Math.abs(velocita)>0.11) passi=Math.sign(spostamento);
+  // Desktop: come prima, una card alla volta
+  if(desktopCarousel.matches) passi=Math.max(-1,Math.min(1,passi));
+  currentIndex=Math.max(0,Math.min(eventi.length-1,indiceInizioTrascinamento-passi));
+  campioni=[];
   dragOffset=0;
   update();
 }
