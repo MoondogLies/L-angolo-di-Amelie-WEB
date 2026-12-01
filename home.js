@@ -213,7 +213,7 @@ function update(dragOffset=0){
   });
   if(desktop && isDragging) sincronizzaVideoHover();
   if(desktop) richiediColoreTitolo();
-  if(!isDragging) aggiornaVideoCorrente();
+  if(!isDragging && !inerzia) aggiornaVideoCorrente();
   document.body.classList.toggle('card-aperta',expandedIndex!==null);
   document.getElementById('prevBtn').disabled=expandedIndex!==null||currentIndex===0;
   document.getElementById('nextBtn').disabled=expandedIndex!==null||currentIndex===eventi.length-1;
@@ -221,6 +221,7 @@ function update(dragOffset=0){
 
 function move(direction){
   if(expandedIndex!==null) return;
+  if(fermaInerzia()){carouselZone.classList.remove('dragging');dragOffset=0;}
   const nuovoIndice=currentIndex+direction;
   if(nuovoIndice<0||nuovoIndice>=eventi.length) return;
   currentIndex=nuovoIndice;
@@ -233,6 +234,50 @@ let isDragging=false,startX=0,currentX=0,dragOffset=0,hasMoved=false,puntatoreAt
 // Ultime posizioni del dito (circa 100 ms): danno la velocità al rilascio per lo slancio
 let campioni=[];
 let indiceInizioTrascinamento=0;
+// Inerzia (solo mobile): dopo il rilascio il carosello continua a scorrere e rallenta da solo
+let inerzia=null;
+function fermaInerzia(){
+  if(!inerzia) return false;
+  cancelAnimationFrame(inerzia.raf);
+  inerzia=null;
+  return true;
+}
+// Disegna il carosello spostato di px pixel rispetto alla card base (posizione continua)
+function mostraPosizione(base,px){
+  const passo=getStep();
+  currentIndex=Math.max(0,Math.min(eventi.length-1,base-Math.round(px/passo)));
+  dragOffset=px-(base-currentIndex)*passo;
+  update(dragOffset);
+}
+function avviaInerzia(base,inizio,fine,velocita){
+  const distanza=fine-inizio;
+  const concludi=()=>{
+    inerzia=null;
+    currentIndex=Math.max(0,Math.min(eventi.length-1,base-Math.round(fine/getStep())));
+    dragOffset=0;
+    update(); // stessa posizione di arrivo: nessun salto quando tornano le transizioni
+    carouselZone.classList.remove('dragging');
+  };
+  if(Math.abs(distanza)<1 || riduciMovimento.matches){carouselZone.classList.remove('dragging');dragOffset=0;currentIndex=Math.max(0,Math.min(eventi.length-1,base-Math.round(fine/getStep())));update();return;}
+  // Curva che rallenta fino a fermarsi: 1-(1-t)^3. La durata è scelta perché la velocità iniziale
+  // sia quella del dito al rilascio, così non c'è stacco tra trascinamento e scorrimento
+  const K=3;
+  const concorde=Math.sign(velocita)===Math.sign(distanza) && Math.abs(velocita)>.05;
+  // Tetto in base alle card da percorrere: un colpo lento e corto non deve trascinarsi per secondi
+  const massima=Math.min(1800,400+300*Math.sqrt(Math.abs(distanza)/getStep()));
+  const durata=concorde ? Math.max(250,Math.min(massima,K*distanza/velocita)) : 320;
+  const t0=performance.now();
+  carouselZone.classList.add('dragging'); // transizioni CSS spente: muove tutto il codice
+  inerzia={raf:0};
+  const passoAnimazione=adesso=>{
+    if(!inerzia) return;
+    const t=Math.min(1,(adesso-t0)/durata);
+    mostraPosizione(base,inizio+distanza*(1-Math.pow(1-t,K)));
+    if(t<1) inerzia.raf=requestAnimationFrame(passoAnimazione);
+    else concludi();
+  };
+  inerzia.raf=requestAnimationFrame(passoAnimazione);
+}
 // Pointer Events: un solo gestore per mouse, dita e penna
 function iniziaTrascinamento(evento){
   if(expandedIndex!==null) return;
@@ -245,6 +290,8 @@ function iniziaTrascinamento(evento){
   // Le frecce non avviano il trascinamento (su mobile il tocco aggiornava il carosello due volte)
   if(evento.target.closest('.nav-arrow')) return;
   if(desktopCarousel.matches && evento.target.closest('button')) return;
+  // Toccare il carosello mentre scorre lo ferma lì e lo si riprende col dito (non apre la card)
+  const preso=fermaInerzia();
   isDragging=true;
   puntatoreAttivo=evento.pointerId;
   if(desktopCarousel.matches) sincronizzaVideoHover();
@@ -252,6 +299,11 @@ function iniziaTrascinamento(evento){
   currentX=startX;dragOffset=0;
   campioni=[{x:startX,t:performance.now()}];
   indiceInizioTrascinamento=currentIndex;
+  if(preso){
+    startX=evento.clientX-dragOffset;
+    hasMoved=true;
+    try{carouselZone.setPointerCapture(evento.pointerId);}catch(errore){}
+  }else{dragOffset=0;}
   carouselZone.classList.add('dragging');
 }
 // Oltre la prima o l'ultima card il carosello segue il dito sempre meno, fino a un quarto di card:
@@ -286,14 +338,14 @@ function terminaTrascinamento(evento){
   if(!isDragging || (evento && evento.pointerId!==puntatoreAttivo)) return;
   isDragging=false;
   puntatoreAttivo=null;
-  carouselZone.classList.remove('dragging');
   const passo=getStep();
   // Velocità degli ultimi 100 ms (px/ms): conta come si lascia andare, non tutto il gesto
   const primo=campioni[0],ultimo=campioni[campioni.length-1];
   const ritardo=primo && ultimo && performance.now()-ultimo.t<80 ? ultimo.t-primo.t : 0;
   const velocita=ritardo>0 ? (ultimo.x-primo.x)/ritardo : 0;
-  // Slancio (solo mobile): un colpo veloce porta avanti di più card (max 4 oltre al trascinamento)
-  const slancio=desktopCarousel.matches ? 0 : Math.max(-4*passo,Math.min(4*passo,velocita*180));
+  // Slancio (solo mobile): dove si fermerebbe il carosello rallentando per attrito.
+  // Più veloce è il colpo, più card scorre, fino a tutto il programma
+  const slancio=desktopCarousel.matches ? 0 : velocita*325;
   // Spostamento dell'intero gesto (dalla card di partenza), più lo slancio
   const spostamento=(indiceInizioTrascinamento-currentIndex)*passo+dragOffset;
   const proiezione=spostamento+slancio;
@@ -302,11 +354,19 @@ function terminaTrascinamento(evento){
   // Un colpetto veloce basta, anche se corto
   if(passi===0 && Math.abs(spostamento)>30 && Math.abs(velocita)>0.11) passi=Math.sign(spostamento);
   // Desktop: come prima, una card alla volta
-  if(desktopCarousel.matches) passi=Math.max(-1,Math.min(1,passi));
-  currentIndex=Math.max(0,Math.min(eventi.length-1,indiceInizioTrascinamento-passi));
+  if(desktopCarousel.matches){
+    passi=Math.max(-1,Math.min(1,passi));
+    carouselZone.classList.remove('dragging');
+    currentIndex=Math.max(0,Math.min(eventi.length-1,indiceInizioTrascinamento-passi));
+    campioni=[];
+    dragOffset=0;
+    update();
+    return;
+  }
   campioni=[];
-  dragOffset=0;
-  update();
+  // Mobile: si scorre fino alla card di arrivo rallentando, partendo dalla velocità del dito
+  const arrivo=Math.max(0,Math.min(eventi.length-1,indiceInizioTrascinamento-passi));
+  avviaInerzia(indiceInizioTrascinamento,spostamento,(indiceInizioTrascinamento-arrivo)*passo,velocita);
 }
 carouselZone.addEventListener('pointerdown',iniziaTrascinamento);
 carouselZone.addEventListener('pointermove',trascina);
