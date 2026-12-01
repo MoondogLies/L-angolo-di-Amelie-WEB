@@ -289,7 +289,7 @@ const corsi = [
     },
     moduli: [
       {nome: 'Sceneggiatura', docente: 'Geraldine Ottier', inizio: '2026-10-24', fine: '2026-12-12'},
-      {nome: 'Regia', docente: 'Geraldine Ottier', inizio: '', fine: ''},
+      {nome: 'Regia', docente: 'Geraldine Ottier', inizio: '2027-01-09', fine: '2027-02-20'},
       {nome: 'Recitazione', docente: 'da definire', inizio: '', fine: ''}
     ]
   }
