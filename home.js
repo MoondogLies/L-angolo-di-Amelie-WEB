@@ -191,9 +191,8 @@ function update(dragOffset=0){
     const x=offset*step+dragOffset;
     if(desktop){
       const desktopX=g.inizio+g.larghezza/2+offset*step+dragOffset-g.spazio/2;
-      const pos=offset+dragOffset/step;
-      const visibile=pos>-1.5 && pos<3.5;
-      const bordo=visibile && (pos<-.5 || pos>2.5);
+      const bordo=offset===-1 || offset===3;
+      const visibile=offset>=-1 && offset<=3;
       card.classList.toggle('hidden',!visibile);
       card.classList.toggle('edge-preview',bordo);
       card.inert=bordo || !visibile;
@@ -269,11 +268,11 @@ function trascina(evento){
   const adesso=performance.now();
   campioni.push({x:currentX,t:adesso});
   while(campioni.length>2 && adesso-campioni[0].t>100) campioni.shift();
-  // Swipe continuo: superata metà card, la successiva diventa quella di riferimento
+  // Swipe continuo (solo mobile): superata metà card, la successiva diventa quella di riferimento
   // e il gesto prosegue da lì, così con un solo trascinamento si scorrono più card
   const passo=getStep();
-  while(currentX-startX<-passo/2 && currentIndex<eventi.length-1){currentIndex++;startX-=passo;}
-  while(currentX-startX>passo/2 && currentIndex>0){currentIndex--;startX+=passo;}
+  if(!desktopCarousel.matches) while(currentX-startX<-passo/2 && currentIndex<eventi.length-1){currentIndex++;startX-=passo;}
+  if(!desktopCarousel.matches) while(currentX-startX>passo/2 && currentIndex>0){currentIndex--;startX+=passo;}
   dragOffset=resistenzaAiBordi(currentX-startX);
   if(!hasMoved && Math.abs(dragOffset)>5){
     hasMoved=true;
@@ -293,8 +292,8 @@ function terminaTrascinamento(evento){
   const primo=campioni[0],ultimo=campioni[campioni.length-1];
   const ritardo=primo && ultimo && performance.now()-ultimo.t<80 ? ultimo.t-primo.t : 0;
   const velocita=ritardo>0 ? (ultimo.x-primo.x)/ritardo : 0;
-  // Slancio: un colpo veloce porta avanti di più card (max 4 oltre al trascinamento)
-  const slancio=Math.max(-4*passo,Math.min(4*passo,velocita*180));
+  // Slancio (solo mobile): un colpo veloce porta avanti di più card (max 4 oltre al trascinamento)
+  const slancio=desktopCarousel.matches ? 0 : Math.max(-4*passo,Math.min(4*passo,velocita*180));
   // Spostamento dell'intero gesto (dalla card di partenza), più lo slancio
   const spostamento=(indiceInizioTrascinamento-currentIndex)*passo+dragOffset;
   const proiezione=spostamento+slancio;
@@ -302,6 +301,8 @@ function terminaTrascinamento(evento){
   let passi=Math.sign(proiezione)*Math.floor(Math.abs(proiezione)/passo+2/3);
   // Un colpetto veloce basta, anche se corto
   if(passi===0 && Math.abs(spostamento)>30 && Math.abs(velocita)>0.11) passi=Math.sign(spostamento);
+  // Desktop: come prima, una card alla volta
+  if(desktopCarousel.matches) passi=Math.max(-1,Math.min(1,passi));
   currentIndex=Math.max(0,Math.min(eventi.length-1,indiceInizioTrascinamento-passi));
   campioni=[];
   dragOffset=0;
