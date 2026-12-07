@@ -347,10 +347,10 @@ const eventiConcorsi = [{
   titolo: 'AMELIE IN CORTO',
   sottotitolo: 'Concorso di cortometraggi',
   data: '2027-04-23',
-  ora: '21:00',
+  ora: '20:30',
   descrizione:
       'Serata dedicata alla proiezione di due cortometraggi selezionati per il concorso Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
-  ospiti: 'Geraldine Ottier, Matteo Cirillo, Carmelo Segreto',
+  ospiti: 'Matteo Cirillo, Carmelo Segreto',
   immagine: '',
   immagini: ['pinocchioreborn.jpg', 'unanotteancora.jpeg'],
   video: '',
