@@ -184,6 +184,28 @@ const eventiCinema = [
   },
   {
     tipo: 'film',
+    titolo: 'JOLANTA',
+    regia: 'Geraldine Ottier',
+    paese: '',
+    data: '2027-01-24',
+    ora: '19:30',
+    descrizione:
+        'Irena Sendler era un\'infermiera e assistente sociale polacca.Durante l\'occupazione nazista della Polonia, nella Seconda guerra mondiale, fece uscire di nascosto dal Ghetto di Varsavia più di 2.500 bambini ebrei. Diede loro nuove identità e li affidò a famiglie polacche e a conventi. Il nome vero di ogni bambino lo scriveva su un foglietto, e seppelliva i foglietti in scatole di latta perché un giorno i bambini potessero riprendersi la loro identità. Dopo la guerra si dedicò a riportare quei bambini dai parenti sopravvissuti. Per tutta la missione usò il nome in codice "Jolanta", che proteggeva la sua identità mentre agiva contro il regime. Da qui viene il titolo.',
+    ospiti: 'Geraldine Ottier',
+    immagine: 'jolanta.jpg',
+    immagini: [],
+    video: '',
+    zoomVideo: '',
+    videoPoster: 'jolanta.jpg',
+    supporto: '',
+    'altri loghi': [
+      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
+      'icm.jpeg'
+    ],
+    rassegna: 'Il favoloso cinema di Amélie',
+  },
+  {
+    tipo: 'film',
     titolo: 'AONTAS',
     regia: 'Damian McCann',
     paese: 'Irlanda',
@@ -327,10 +349,10 @@ const eventiConcorsi = [{
   data: '2027-04-23',
   ora: '21:00',
   descrizione:
-      'Serata dedicata alla proiezione di tre cortometraggi selezionati per il concorso Amelie in Corto: “Pinocchio reborn” di Matteo Cirillo, “Una notte ancora” di Carmelo Segreto e “Jolanta” di Geraldine Ottier. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
+      'Serata dedicata alla proiezione di due cortometraggi selezionati per il concorso Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
   ospiti: 'Geraldine Ottier, Matteo Cirillo, Carmelo Segreto',
-  immagine: 'jolanta.jpg',
-  immagini: ['jolanta.jpg', 'pinocchioreborn.jpg', 'unanotteancora.jpeg'],
+  immagine: '',
+  immagini: ['pinocchioreborn.jpg', 'unanotteancora.jpeg'],
   video: '',
   videoPoster: '',
   supporto: '',
