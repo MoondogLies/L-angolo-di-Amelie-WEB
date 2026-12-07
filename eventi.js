@@ -344,7 +344,7 @@ const eventiMusica = [];
 
 const eventiConcorsi = [{
   tipo: 'concorso',
-  titolo: 'PREMIAZIONE IL FAVOLOSO CINEMA DI AMÉLIE',
+  titolo: 'PREMIAZIONE',
   sottotitolo: '',
   data: '2027-04-23',
   ora: '20:30',
