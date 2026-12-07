@@ -344,12 +344,12 @@ const eventiMusica = [];
 
 const eventiConcorsi = [{
   tipo: 'concorso',
-  titolo: 'AMELIE IN CORTO',
-  sottotitolo: 'Concorso di cortometraggi',
+  titolo: 'PREMIAZIONE IL FAVOLOSO CINEMA DI AMÉLIE',
+  sottotitolo: '',
   data: '2027-04-23',
   ora: '20:30',
   descrizione:
-      'Serata dedicata alla proiezione di due cortometraggi selezionati per il concorso Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
+      'Serata dedicata alla proiezione di due cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
   ospiti: 'Matteo Cirillo, Carmelo Segreto',
   immagine: '',
   immagini: ['pinocchioreborn.jpg', 'unanotteancora.jpeg'],
