@@ -142,7 +142,7 @@ const eventiCinema = [
     titolo: 'BOLLA DI SAPONE',
     regia: 'Shinji Higashi',
     paese: 'Giappone',
-    data: '2027-02-07',
+    data: '2027-04-21',
     ora: '17:00',
     descrizione:
         'Il protagonista è Izumi (interpretata da Kento Hayashi), un giovane abbandonato dai genitori che vive di furti e aggressioni. Dopo un tentato omicidio, fugge in un villaggio rurale (Shiiba Village, prefettura di Miyazaki), dove soccorre un’anziana signora ferita (Etsuko Ichihara), e viene scambiato per suo nipote, iniziando un percorso di redenzione.',
