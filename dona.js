@@ -245,16 +245,15 @@ function inizializzaDona(){
     sezioneSostenitori.appendChild(contenitore);
   }
 
-  const overlay=document.createElement('div');
+  // Finestra nativa <dialog>: blocca la pagina dietro, si chiude con Esc e riporta il focus al pulsante
+  const overlay=document.createElement('dialog');
   overlay.className='dona-overlay';
-  overlay.setAttribute('role','dialog');
-  overlay.setAttribute('aria-modal','true');
-  overlay.setAttribute('aria-label','Sostienici');
+  overlay.setAttribute('aria-labelledby','titoloDona');
   overlay.id='donaOverlay';
 
   overlay.innerHTML=`
     <div class="dona-box">
-      <h3>Supporta L’Angolo di Amelie</h3>
+      <h3 id="titoloDona">Supporta L’Angolo di Amelie</h3>
       <p>
         Puoi sostenere le attività dell’associazione con un bonifico bancario.
       </p>
@@ -279,7 +278,7 @@ function inizializzaDona(){
         <span>${escapeHtml(datiBonifico.causale)}</span>
       </div>
 
-      <button class="dona-chiudi" id="chiudiDona" type="button">Chiudi</button>
+      <button class="dona-chiudi" id="chiudiDona" type="button" autofocus>Chiudi</button>
     </div>
   `;
 
@@ -301,27 +300,27 @@ function inizializzaDona(){
     btnDona.classList.add('in-vista');
   }
 
+  function chiudi(){
+    overlay.classList.remove('aperta');
+    overlay.close();
+  }
+
   btnDona.addEventListener('click',()=>{
+    if(overlay.open) return;
     overlay.classList.remove('chiusura-istantanea');
-    overlay.classList.add('aperta');
+    overlay.classList.add('aperta'); // prima la classe: senza, la finestra è ancora display:none e il focus non entra
+    overlay.showModal();
   });
 
-  chiudiDona.addEventListener('click',()=>{
-    overlay.classList.remove('aperta');
-  });
+  chiudiDona.addEventListener('click',chiudi);
 
   overlay.addEventListener('click',evento=>{
-    if(evento.target===overlay){
-      overlay.classList.remove('aperta');
-    }
+    if(evento.target===overlay) chiudi();
   });
 
-  document.addEventListener('keydown',evento=>{
-    if(evento.key==='Escape' && overlay.classList.contains('aperta')){
-      overlay.classList.add('chiusura-istantanea');
-      overlay.classList.remove('aperta');
-    }
-  });
+  // Esc o gesto "indietro": la chiude il browser, senza animazione
+  overlay.addEventListener('cancel',()=>overlay.classList.add('chiusura-istantanea'));
+  overlay.addEventListener('close',()=>overlay.classList.remove('aperta'));
 }
 
 

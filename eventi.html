@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="L-angolo-di-Amelie_favicon.png?v=3">
-<link rel="stylesheet" href="comune.css?v=20261201a">
+<link rel="stylesheet" href="comune.css?v=20261214b">
 <style>
 main{
   width:100%;
@@ -299,8 +299,8 @@ main{
   </div>
 </main>
 <footer></footer>
-<script src="eventi.js?v=20261214a"></script>
-<script src="comune.js?v=20261201a"></script>
+<script src="eventi.js?v=20261214b"></script>
+<script src="comune.js?v=20261214b"></script>
 <script>
 const oggi=oggiMezzanotte();
 const eventiOrdinati=[...eventi].sort(ordinaPerData);
@@ -325,12 +325,13 @@ function creaCard(e){
   const nomiOspiti=e.ospiti ? e.ospiti.split(",").map(nome=>nome.trim()).filter(Boolean) : [];
   const etichettaOspiti=nomiOspiti.length===1 ? "Ospite" : "Ospiti";
   const ospiti=nomiOspiti.length ? `<span class="evento-ospiti">${etichettaOspiti}: ${escapeHtml(nomiOspiti.join(", "))}</span>` : "";
-  const supporto=e.supporto ? `<div class="card-supporto"><img src="${escapeHtml(e.supporto)}" alt="Logo del sostenitore dell’evento"></div>` : "";
-  const logoAlto=e.logoAlto ? `<div class="card-logo-alto"><img src="${escapeHtml(e.logoAlto)}" alt="Logo della rassegna"></div>` : "";
+  const supporto=e.supporto ? `<div class="card-supporto"><img src="${escapeHtml(e.supporto)}" alt="Logo del sostenitore dell’evento" loading="lazy"></div>` : "";
+  const logoAlto=e.logoAlto ? `<div class="card-logo-alto"><img src="${escapeHtml(e.logoAlto)}" alt="Logo della rassegna" loading="lazy"></div>` : "";
+  // Locandine con alt vuoto: il titolo è già scritto nella card, così i lettori di schermo non lo leggono due volte
   const usaSlideshow=Array.isArray(e.immagini)&&e.immagini.length>1;
   const media=usaSlideshow
-    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="${titolo}">`).join('')}</div>`
-    : `<img src="${escapeHtml(e.immagine)}" alt="${titolo}">`;
+    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="">`).join('')}</div>`
+    : `<img src="${escapeHtml(e.immagine)}" alt="">`;
 
   const card=document.createElement('article');
   card.className='evento-card'+(past?' past':'');

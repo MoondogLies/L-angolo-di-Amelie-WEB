@@ -11,44 +11,44 @@ const INFO_ASSOCIAZIONE = {
 const sostenitoriBox = [
   {
     titolo: 'Sostenitori',
-    loghi: [{nome: 'BCC Roma', logo: 'bcc.jpg', sito: 'https://www.bccroma.it'}]
+    loghi: [{nome: 'BCC Roma', logo: 'bcc.webp', sito: 'https://www.bccroma.it'}]
   },
   {
     titolo: 'Sostenitori',
     loghi: [
       {
         nome: 'De La Vallée',
-        logo: 'delavallee.png',
+        logo: 'delavallee.webp',
         sito: 'https://www.delavallee.it'
       },
-      {nome: 'Autofficina Papili', logo: 'papili.jpeg', sito: ''}, {
+      {nome: 'Autofficina Papili', logo: 'papili.webp', sito: ''}, {
         nome: 'D’Ascenzi',
-        logo: 'dascenzi.png',
+        logo: 'dascenzi.webp',
         sito: 'https://www.dascenzi.it'
       },
       {
         nome: 'L’Isola Celiaca Monterotondo',
-        logo: 'isolaceliaca.png',
+        logo: 'isolaceliaca.webp',
         sito: 'https://lisolaceliaca.it/affiliato/monterotondo/'
       },
       {
         nome: 'Gruppo Iezzi',
-        logo: 'iezzi.png',
+        logo: 'iezzi.webp',
         sito: 'https://www.gruppoiezzi.it'
       },
       {
         nome: 'Unieuro Monterotondo Scalo',
-        logo: 'unieuro.jpg',
+        logo: 'unieuro.webp',
         sito: 'https://www.unieuro.it/online/negozi/Unieuro-Monterotondo-Scalo'
       },
       {
         nome: 'I Fiori di Pina',
-        logo: 'fioridipina.png',
+        logo: 'fioridipina.webp',
         sito: 'https://www.facebook.com/p/I-Fiori-di-Pina-61575371019310/'
       },
-      {nome: 'Agenzia Tosca', logo: 'agenziatosca.jpg', sito: ''}, {
+      {nome: 'Agenzia Tosca', logo: 'agenziatosca.webp', sito: ''}, {
         nome: 'Hotel Valery',
-        logo: 'valery.png',
+        logo: 'valery.webp',
         sito: 'https://www.hotelvalery.it'
       }
     ]
@@ -64,8 +64,8 @@ const videoInEvidenza = {
                                            // insieme'
   descrizione: '',  // facoltativo, testo breve sotto al titolo
   video: 'Il-Faloso-Cinema-Di-Amelie-DEMO.mp4',  // es. 'video-associazione.mp4'
-  poster: 'il-favoloso-cinema-poster.jpg'  // facoltativo: immagine mostrata
-                                           // prima dell'avvio, es. 'foto.jpg'
+  poster: 'il-favoloso-cinema-poster.webp'  // facoltativo: immagine mostrata
+                                           // prima dell'avvio, es. 'foto.webp'
 };
 
 // CONTENUTI DELLE CARD EVENTI
@@ -104,15 +104,15 @@ const eventiCinema = [
     descrizione:
         'Dora, una giovane donna che vive in una periferia romana, lavora consegnando la spesa a domicilio e cerca di costruire una vita migliore per sé e per i fratellini. L’incontro con Andrea le offre una prospettiva di cambiamento, ma il passato e le difficoltà del quartiere continuano a pesare sul presente.',
     ospiti: 'Ciro Formisano, Daniela Poggi',
-    immagine: 'lanimainpace.jpg',
+    immagine: 'lanimainpace.webp',
     immagini: [],
     video: 'lanimainpace.mp4',
     zoomVideo: 1.13,
-    videoPoster: 'lanimainpace.jpg',
+    videoPoster: 'lanimainpace.webp',
     supporto: '',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -126,14 +126,14 @@ const eventiCinema = [
     descrizione:
         'Racconta la storia di Daphne Bello (interpretata da Vanina Kondova), un’architetta di New York sovraffaticata che torna nelle montagne dei Rodopi, in Bulgaria, per ereditare la vecchia casa della nonna.',
     ospiti: 'Tatyana Pandurska',
-    immagine: 'fragoleselvatiche.jpeg',
+    immagine: 'fragoleselvatiche.webp',
     immagini: [],
     video: 'fragoleselvatiche.mp4',
-    videoPoster: 'fragoleselvatiche.jpeg',
-    supporto: 'istitutobulgarodicultura.png',
+    videoPoster: 'fragoleselvatiche.webp',
+    supporto: 'istitutobulgarodicultura.webp',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -148,15 +148,15 @@ const eventiCinema = [
         'Il protagonista è Izumi (interpretata da Kento Hayashi), un giovane abbandonato dai genitori che vive di furti e aggressioni. Dopo un tentato omicidio, fugge in un villaggio rurale (Shiiba Village, prefettura di Miyazaki), dove soccorre un’anziana signora ferita (Etsuko Ichihara), e viene scambiato per suo nipote, iniziando un percorso di redenzione.',
     ospiti:
         'Sayuri Shirai e Isabella Lapalorcia – Istituto Giapponese di Cultura',
-    immagine: 'bolladisapone.jpg',
+    immagine: 'bolladisapone.webp',
     immagini: [],
     video: 'bolladisapone.mp4',
     zoomVideo: 1.05,
-    videoPoster: 'bolladisapone.jpg',
-    supporto: 'IMG_9104.jpeg',
+    videoPoster: 'bolladisapone.webp',
+    supporto: 'IMG_9104.webp',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -170,15 +170,15 @@ const eventiCinema = [
     descrizione:
         'Il film esplora la complessità e le sfide della maternità e dell’autodeterminazione attraverso le storie parallele di tre donne ungheresi che vivono in tre diverse città europee, le quali si trovano a dover prendere decisioni cruciali nell’arco di una sola giornata.',
     ospiti: 'Borbála Nagy',
-    immagine: 'mambomaternica.jpg',
+    immagine: 'mambomaternica.webp',
     immagini: [],
     video: 'mambo-maternica-trailer.mp4',
     zoomVideo: 1.05,
-    videoPoster: 'mambomaternica.jpg',
-    supporto: 'MKIungheria.png',
+    videoPoster: 'mambomaternica.webp',
+    supporto: 'MKIungheria.webp',
     'altri loghi': [
-      'nationalfilmhungary.jpg', 'citta-metropolitana-di-roma-capitale.svg',
-      'Comune-Monterotondo.png', 'icm.jpeg'
+      'nationalfilmhungary.webp', 'citta-metropolitana-di-roma-capitale.webp',
+      'Comune-Monterotondo.webp', 'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -192,15 +192,15 @@ const eventiCinema = [
     descrizione:
         'Irena Sendler era un\'infermiera e assistente sociale polacca.Durante l\'occupazione nazista della Polonia, nella Seconda guerra mondiale, fece uscire di nascosto dal Ghetto di Varsavia più di 2.500 bambini ebrei. Diede loro nuove identità e li affidò a famiglie polacche e a conventi. Il nome vero di ogni bambino lo scriveva su un foglietto, e seppelliva i foglietti in scatole di latta perché un giorno i bambini potessero riprendersi la loro identità. Dopo la guerra si dedicò a riportare quei bambini dai parenti sopravvissuti. Per tutta la missione usò il nome in codice "Jolanta", che proteggeva la sua identità mentre agiva contro il regime. Da qui viene il titolo.',
     ospiti: 'Geraldine Ottier',
-    immagine: 'jolanta.jpg',
+    immagine: 'jolanta.webp',
     immagini: [],
     video: '',
     zoomVideo: '',
-    videoPoster: 'jolanta.jpg',
+    videoPoster: 'jolanta.webp',
     supporto: '',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -214,15 +214,15 @@ const eventiCinema = [
     descrizione:
         'Tre improvvisate ladre, guidate da una donna sull’orlo dell’esaurimento, decidono di rapinare una cooperativa di credito in una zona rurale irlandese. Il film si apre dopo la fallita rapina e procede in senso cronologico inverso, per svelare gli eventi che hanno condotto a quell’epilogo: così, quello che sembrava un colpo mal riuscito, si trasforma nel ritratto di una donna ostinata, prigioniera del passato.',
     ospiti: 'Susanna Pellis di Irish Film Festa',
-    immagine: 'aontas.jpeg',
+    immagine: 'aontas.webp',
     immagini: [],
     video: 'aontas.mp4',
     zoomVideo: 1.33,
-    videoPoster: 'aontas.jpeg',
+    videoPoster: 'aontas.webp',
     supporto: 'irish-film-festa-contorno-bianco.svg',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -236,15 +236,15 @@ const eventiCinema = [
     descrizione:
         'Sophie eccelle nel mondo accademico. Lascia la fattoria di famiglia per frequentare un corso di preparazione scientifica, ma di fronte a nuove sfide, scopre che il suo desiderio di frequentare il Politecnico è una vera lotta di ascesa sociale.',
     ospiti: '',
-    immagine: 'lavoieroyale.jpg',
+    immagine: 'lavoieroyale.webp',
     immagini: [],
     video: 'lavoieroyale.mp4',
     zoomVideo: 1.35,
-    videoPoster: 'lavoieroyale.jpg',
-    supporto: 'ifcinema.png',
+    videoPoster: 'lavoieroyale.webp',
+    supporto: 'ifcinema.webp',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -258,10 +258,10 @@ const eventiCinema = [
     descrizione:
         'È la storia di tre amici adolescenti bloccati in un luogo ghiacciato in un centro norvegese per giovani richiedenti asilo. I tre adolescenti sognano cosa ci sia oltre la neve e il ghiaccio e decidono di escogitare un piano per scappare, attraversare la montagna e raggiungere un mondo dove i loro desideri possano essere realizzati. I loro continui tentativi di evadere dal rifugio si rivelano sempre inutili, proprio come le feste per il 18esimo compleanno, organizzate dal centro prima dell’inizio degli ordini di espulsione. Questa volta, però, il loro piano sembra perfetto e non destinato a fallire, fino a quando uno di loro s\'innamora.',
     ospiti: '',
-    immagine: 'ahappyday.jpg',
+    immagine: 'ahappyday.webp',
     immagini: [],
     video: 'ahappyday.mp4',
-    videoPoster: 'ahappyday.jpg',
+    videoPoster: 'ahappyday.webp',
     supporto: '',
     'altri loghi': [],
     rassegna: 'Novembre Nordico'
@@ -276,15 +276,15 @@ const eventiCinema = [
     descrizione:
         'Clara, una donna di 39 anni che ha lasciato la provincia dell\'ex Germania dell\'Est per costruirsi una vita indipendente a Berlino. Nella capitale insegna all\'università e sta completando il suo dottorato di ricerca in filosofia, destreggiandosi tra le ambizioni accademiche, una relazione con un suo studente e il rapporto complesso e intenso con la sua relatrice, Margot.',
     ospiti: '',
-    immagine: 'tuttiparlanodeltempo.jpg',
+    immagine: 'tuttiparlanodeltempo.webp',
     immagini: [],
     video: 'tuttiparlanodeltempo.mp4',
     zoomVideo: 1.13,
-    videoPoster: 'tuttiparlanodeltempo.jpg',
-    supporto: 'GoetheInstitut.png',
+    videoPoster: 'tuttiparlanodeltempo.webp',
+    supporto: 'GoetheInstitut.webp',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -298,15 +298,15 @@ const eventiCinema = [
     descrizione:
         'Ernests (70 anni) e Alvine (64), due impiegati postali sposati, hanno sviluppato un piano per vincere un viaggio a Roma, ma la rapida progressione della malattia di Alzheimer di Alvine complica il loro piano.',
     ospiti: '',
-    immagine: 'apostcardfromrome.jpg',
+    immagine: 'apostcardfromrome.webp',
     immagini: [],
     video: 'apostcardfromrome.mp4',
     zoomVideo: 1.35,
-    videoPoster: 'apostcardfromrome.jpg',
+    videoPoster: 'apostcardfromrome.webp',
     supporto: '',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -320,15 +320,15 @@ const eventiCinema = [
     descrizione:
         'La storia segue William e Jack, amici d’infanzia cresciuti in quartieri modesti che sognano una vita diversa. Le cose cambiano quando William trova una borsa piena di droga, e i due finiscono dentro un giro criminale gestito dal temibile Lucas. Fra soldi facili, tradimenti e delusioni la loro amicizia viene messa alla prova. Quando pensano di smettere arriva l’offerta di un’ultima missione, e poi un evento tragico che sconvolge tutto.',
     ospiti: '',
-    immagine: 'audeladesillusions.jpg',
+    immagine: 'audeladesillusions.webp',
     immagini: [],
     video: 'audeladesillusions.mp4',
     zoomVideo: 1.35,
-    videoPoster: 'audeladesillusions.jpg',
-    supporto: 'armoirie.png',
+    videoPoster: 'audeladesillusions.webp',
+    supporto: 'armoirie.webp',
     'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-      'icm.jpeg'
+      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -346,13 +346,13 @@ const eventiConcorsi = [{
       'Serata dedicata alla proiezione di due cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
   ospiti: 'Matteo Cirillo, Carmelo Segreto',
   immagine: '',
-  immagini: ['pinocchioreborn.jpg', 'unanotteancora.jpeg'],
+  immagini: ['pinocchioreborn.webp', 'unanotteancora.webp'],
   video: '',
   videoPoster: '',
   supporto: '',
   'altri loghi': [
-    'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
-    'icm.jpeg'
+    'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
+    'icm.webp'
   ],
   rassegna: 'Il favoloso cinema di Amélie',
 }];
@@ -366,7 +366,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Impara a osservare la luce, comporre l’inquadramento e raccontare storie attraverso la fotografia.',
-    immagine: 'corso-fotografia.jpg',
+    immagine: 'corso-fotografia.webp',
     contatti: {
       referente: 'Nome referente',
       email: 'massimo.fagioli@gmail.com',
@@ -379,7 +379,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Percorsi individuali per avvicinarsi allo strumento, alla lettura musicale e all’ascolto.',
-    immagine: 'corso-pianoforte.jpg',
+    immagine: 'corso-pianoforte.webp',
     contatti: {
       referente: 'Leonardo',
       email: 'info@angolodiamelie.it',
@@ -392,7 +392,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Scopri le tecniche di cura, potatura e coltivazione per creare e mantenere un bonsai nel tempo.',
-    immagine: 'corso-bonsai.jpg',
+    immagine: 'corso-bonsai.webp',
     contatti: {
       referente: 'Nome referente',
       email: 'bonsaiclubmonterotondo26@gmail.com',
@@ -405,7 +405,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Un percorso cinematografico articolato in tre moduli: sceneggiatura, regia e recitazione.',
-    immagine: 'corso-cinema.jpg',
+    immagine: 'corso-cinema.webp',
     contatti: {
       referente: 'Nome referente',
       email: 'info@angolodiamelie.it',
