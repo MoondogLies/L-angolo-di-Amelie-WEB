@@ -21,18 +21,35 @@ cardSfondo.setAttribute('aria-hidden','true');
 document.body.appendChild(cardSfondo);
 const carouselZone=document.getElementById('carouselZone');
 
+// Pulsante pausa/riproduci del trailer: chi vuole può fermare il video che parte da solo.
+// Con "riduci movimento" attivo i trailer non partono da soli: il pulsante permette di avviarli.
+const ICONA_PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
+const ICONA_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+function aggiornaPulsanteTrailer(card,stato){
+  const pulsante=card.querySelector('.trailer-pausa');
+  if(!pulsante) return;
+  // stato: 'in-corso' (si vede la pausa), 'fermo' (si vede il play), 'nascosto'
+  pulsante.hidden=stato==='nascosto';
+  const inCorso=stato==='in-corso';
+  pulsante.innerHTML=inCorso ? ICONA_PAUSA : ICONA_PLAY;
+  pulsante.setAttribute('aria-label',inCorso ? 'Metti in pausa il trailer' : 'Guarda il trailer');
+}
+
 function creaCardCarosello(e,i){
   const past=dataLocale(e.data)<oggi;
   const titolo=escapeHtml(e.titolo);
   const card=document.createElement('article');
   card.className='card'+(past?' past':'');
   card.dataset.index=i;
+  // Priorità di download: la locandina della card che si vede per prima arriva subito,
+  // quelle delle card ai lati (in parte nascoste) vengono scaricate dopo
+  const priorita=i===currentIndex ? ' fetchpriority="high"' : ' fetchpriority="low"';
   const usaSlideshow=Array.isArray(e.immagini)&&e.immagini.length>1;
   const media=usaSlideshow
-    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="${titolo}">`).join('')}</div>`
+    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="${titolo}"${indice===0 ? priorita : ' fetchpriority="low"'}>`).join('')}</div>`
     : (e.video
-      ? `<img class="card-video-poster" src="${escapeHtml(e.videoPoster || e.immagine)}" alt="${titolo}">`
-      : `<img src="${escapeHtml(e.immagine)}" alt="${titolo}">`);
+      ? `<img class="card-video-poster" src="${escapeHtml(e.videoPoster || e.immagine)}" alt="${titolo}"${priorita}>`
+      : `<img src="${escapeHtml(e.immagine)}" alt="${titolo}"${priorita}>`);
   // Il video non sta nella card: viene creato solo quando deve partire (vedi creaVideoCard)
   if(e.video && !usaSlideshow) card.dataset.video=e.video;
   // Zoom del trailer per nascondere le bande nere incise nel file (campo zoomVideo in eventi.js, tra 1 e 2)
@@ -43,13 +60,14 @@ function creaCardCarosello(e,i){
   const nomiOspiti=e.ospiti ? e.ospiti.split(',').map(nome=>nome.trim()).filter(Boolean) : [];
   const etichettaOspiti=nomiOspiti.length===1 ? 'Ospite' : 'Ospiti';
   const ospiti=nomiOspiti.length ? `<span class="card-ospiti">${etichettaOspiti}: ${escapeHtml(nomiOspiti.join(', '))}</span>` : '';
-  const supporto=e.supporto ? `<div class="card-supporto"><img src="${escapeHtml(e.supporto)}" alt="Logo del sostenitore dell’evento"></div>` : '';
-  const logoAlto=e.logoAlto ? `<div class="card-logo-alto"><img src="${escapeHtml(e.logoAlto)}" alt="Logo della rassegna"></div>` : '';
+  const supporto=e.supporto ? `<div class="card-supporto"><img src="${escapeHtml(e.supporto)}" alt="Logo del sostenitore dell’evento" fetchpriority="low"></div>` : '';
+  const logoAlto=e.logoAlto ? `<div class="card-logo-alto"><img src="${escapeHtml(e.logoAlto)}" alt="Logo della rassegna" fetchpriority="low"></div>` : '';
   card.innerHTML=`
     <div class="card-poster">
       ${media}
       ${logoAlto}
       ${supporto}
+      ${e.video && !usaSlideshow ? `<button class="trailer-pausa" type="button" hidden>${ICONA_PAUSA}</button>` : ''}
       <div class="card-info">
         <span class="card-date">${formattaData(e.data,escapeHtml(e.ora))}</span>
         ${ospiti}
@@ -70,6 +88,29 @@ function creaCardCarosello(e,i){
 eventi.forEach((e,i)=>track.appendChild(creaCardCarosello(e,i)));
 const cards=[...track.querySelectorAll('.card')];
 
+cards.forEach(card=>{
+  const pulsante=card.querySelector('.trailer-pausa');
+  if(!pulsante) return;
+  if(riduciMovimento.matches){card.dataset.trailerFermo='1';aggiornaPulsanteTrailer(card,'fermo');}
+  // Il pulsante non deve aprire la card né iniziare il trascinamento del carosello
+  pulsante.addEventListener('pointerdown',evento=>evento.stopPropagation());
+  pulsante.addEventListener('click',evento=>{
+    evento.stopPropagation();
+    if(card.dataset.trailerFermo==='1'){
+      delete card.dataset.trailerFermo;
+      annullaVideoInAttesa();
+      const video=creaVideoCard(card);
+      Promise.resolve(video.play()).then(()=>{
+        if(card.querySelector('.card-video')===video) mostraVideoCard(card,video);
+      }).catch(()=>{});
+    }else{
+      card.dataset.trailerFermo='1';
+      delete card.dataset.hoverAttivo;
+      rimuoviVideoCard(card);
+    }
+  });
+});
+
 function aggiornaBadgeOspiti(){
   document.querySelectorAll('.card-ospiti').forEach(badge=>{badge.classList.toggle('multi',badge.getClientRects().length>1);});
 }
@@ -79,8 +120,13 @@ window.addEventListener('resize',aggiornaBadgeOspiti);
 document.querySelectorAll('.card-slideshow').forEach(slideshow=>{
   const immagini=[...slideshow.querySelectorAll('img')];
   if(immagini.length<2) return;
+  // Con "riduci movimento" le immagini non cambiano da sole; altrimenti si fermano
+  // mentre il mouse è sopra la card o il focus è dentro, così si possono guardare con calma
+  if(riduciMovimento.matches) return;
+  const card=slideshow.closest('.card');
   let indiceAttivo=0;
   setInterval(()=>{
+    if(card && (card.matches(':hover') || card.matches(':focus-within'))) return;
     immagini[indiceAttivo].classList.remove('attivo');
     indiceAttivo=(indiceAttivo+1)%immagini.length;
     immagini[indiceAttivo].classList.add('attivo');
@@ -135,11 +181,13 @@ function rimuoviVideoCard(card){
   }
   const poster=card.querySelector('.card-video-poster');
   if(poster) poster.classList.remove('hidden');
+  aggiornaPulsanteTrailer(card,card.dataset.trailerFermo==='1' ? 'fermo' : 'nascosto');
 }
 function mostraVideoCard(card,video){
   video.classList.add('playing');
   const poster=card.querySelector('.card-video-poster');
   if(poster) poster.classList.add('hidden');
+  aggiornaPulsanteTrailer(card,'in-corso');
 }
 
 // Mobile: il video della card centrale parte dopo 3 secondi
@@ -148,7 +196,7 @@ function annullaVideoInAttesa(){clearTimeout(videoTimer);videoTimer=null;}
 function avviaVideoDopo3Secondi(){
   annullaVideoInAttesa();
   const cardCorrente=cards[currentIndex];
-  if(!cardCorrente.dataset.video) return;
+  if(!cardCorrente.dataset.video || cardCorrente.dataset.trailerFermo==='1') return;
   const esistente=cardCorrente.querySelector('.card-video');
   if(esistente && !esistente.paused) return; // sta già andando: non ricominciare
   videoTimer=setTimeout(()=>{
@@ -381,11 +429,14 @@ cards.forEach(card=>{
   card.addEventListener('click',()=>{
     if(desktopCarousel.matches && card.classList.contains('edge-preview')) return;
     if(hasMoved || expandedIndex!==null) return;
+    // Il focus va ricordato prima di spostare la card: spostandola il browser lo perde
+    const focusPrecedente=document.activeElement;
     expandedIndex=Number(card.dataset.index);
     cardOriginParent=card.parentNode;
     cardOriginNext=card.nextSibling;
     document.body.appendChild(card);
     update();
+    bloccaPaginaDietroCard(card,focusPrecedente);
     // La card aperta compare dal centro: leggero ingrandimento + dissolvenza
     if(card.animate){
       const centro='translate(-50%,-50%)';
@@ -397,6 +448,29 @@ cards.forEach(card=>{
   });
 });
 
+// Card aperta: il resto della pagina diventa inerte (non raggiungibile con Tab né dai lettori di schermo),
+// la card si presenta come finestra e il focus va sul pulsante di chiusura; alla chiusura torna dove era.
+let elementiResiInerti=[];
+let focusPrimaDellaCard=null;
+function bloccaPaginaDietroCard(card,focusPrecedente){
+  focusPrimaDellaCard=focusPrecedente;
+  elementiResiInerti=[...document.body.children].filter(el=>el!==card && el!==cardSfondo && !el.inert);
+  elementiResiInerti.forEach(el=>{el.inert=true;});
+  card.setAttribute('role','dialog');
+  card.setAttribute('aria-modal','true');
+  card.setAttribute('aria-label',eventi[Number(card.dataset.index)].titolo);
+  card.querySelector('.card-close').focus({preventScroll:true});
+}
+function sbloccaPaginaDietroCard(card){
+  elementiResiInerti.forEach(el=>{el.inert=false;});
+  elementiResiInerti=[];
+  if(card){card.removeAttribute('role');card.removeAttribute('aria-modal');card.removeAttribute('aria-label');}
+  // Il pulsante "Trama" nella card aperta è nascosto: si torna a lui, o in mancanza alla card
+  const ritorno=focusPrimaDellaCard;
+  focusPrimaDellaCard=null;
+  if(ritorno && document.contains(ritorno) && ritorno!==document.body) ritorno.focus({preventScroll:true});
+}
+
 let chiusuraInCorso=false;
 // istantanea: senza animazione (tasto Esc e chiusure fatte dal codice)
 function chiudiCardEspansa(istantanea=false){
@@ -407,6 +481,7 @@ function chiudiCardEspansa(istantanea=false){
     if(card&&cardOriginParent) cardOriginParent.insertBefore(card,cardOriginNext);
     expandedIndex=null;
     update();
+    sbloccaPaginaDietroCard(card);
   };
   if(istantanea || !card || !card.animate){completa();return;}
   // Chiusura più rapida dell'apertura; lo sfondo sfuma insieme alla card
@@ -439,7 +514,7 @@ function avviaVideoHover(card){
   if(!desktopCarousel.matches || isDragging || document.hidden || card.inert) return;
   if(expandedIndex!==null && Number(card.dataset.index)!==expandedIndex) return;
   if(!card.dataset.video || card.classList.contains('hidden') || !card.matches(':hover')) return;
-  if(card.dataset.hoverAttivo==='1') return;
+  if(card.dataset.hoverAttivo==='1' || card.dataset.trailerFermo==='1') return;
   cards.forEach(altra=>{if(altra!==card) fermaVideoCard(altra);});
   const token=(richiesteVideo.get(card)||0)+1;
   richiesteVideo.set(card,token);
@@ -577,9 +652,11 @@ function inizializzaVideoInEvidenza(){
   sezione.setAttribute('aria-label',dati.titolo || 'Video in evidenza');
   const titolo=dati.titolo ? `<h2>${escapeHtml(dati.titolo)}</h2>` : '';
   const descrizione=dati.descrizione ? `<p>${escapeHtml(dati.descrizione)}</p>` : '';
+  // loading="lazy": il video (e la sua copertina) si scarica solo quando ci si arriva scorrendo.
+  // Dove il browser non lo supporta viene ignorato e il video si comporta come prima.
   sezione.innerHTML=`
     ${titolo||descrizione ? `<div class="section-title">${titolo}${descrizione}</div>` : ''}
-    <video class="home-video-player" src="${escapeHtml(file)}" ${dati.poster ? `poster="${escapeHtml(dati.poster)}"` : ''} controls playsinline preload="metadata"></video>
+    <video class="home-video-player" src="${escapeHtml(file)}" ${dati.poster ? `poster="${escapeHtml(dati.poster)}"` : ''} controls playsinline preload="metadata" loading="lazy" width="1920" height="1080"></video>
   `;
   document.getElementById('home-eventi').after(sezione);
 }

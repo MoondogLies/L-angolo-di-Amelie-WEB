@@ -10,31 +10,25 @@ function inizializzaCorsi(){
   corsi.forEach(corso=>{
     const card=document.createElement('article');
     card.className='course-card';
-    card.setAttribute('role','button');
-    card.setAttribute('tabindex','0');
 
     const nomeCorso=corso.categoria || corso.titolo || 'Corso';
     const contatti=corso.contatti || {};
     const moduli=Array.isArray(corso.moduli) ? corso.moduli : [];
 
     card.innerHTML=`
-      <img src="${escapeHtml(corso.immagine)}" alt="${escapeHtml(nomeCorso)}">
+      <img src="${escapeHtml(corso.immagine)}" alt="${escapeHtml(nomeCorso)}" loading="lazy" decoding="async">
       <div class="course-body">
-        <span class="course-tag">${escapeHtml(nomeCorso)}</span>
+        <button type="button" class="course-tag" aria-haspopup="dialog">${escapeHtml(nomeCorso)}</button>
         <p>${escapeHtml(corso.descrizione)}</p>
       </div>
     `;
 
+    // Il nome del corso è un vero pulsante (tastiera e lettori di schermo); il clic sul resto della scheda
+    // arriva qui comunque, quindi tutta la scheda resta cliccabile col mouse o col dito
     card.addEventListener('click',()=>{
       apriSchedaCorso(nomeCorso,contatti,moduli);
     });
 
-    card.addEventListener('keydown',evento=>{
-      if(evento.key==='Enter' || evento.key===' '){
-        evento.preventDefault();
-        apriSchedaCorso(nomeCorso,contatti,moduli);
-      }
-    });
 
     grigliaCorsi.appendChild(card);
   });
@@ -54,8 +48,10 @@ function formattaDataBreve(iso){
 function apriSchedaCorso(nomeCorso,contatti,moduli){
   chiudiSchedaCorso(true);
 
-  const overlay=document.createElement('div');
+  // Finestra nativa <dialog>: blocca la pagina dietro, si chiude con Esc e riporta il focus alla scheda del corso
+  const overlay=document.createElement('dialog');
   overlay.className='course-info-overlay';
+  overlay.setAttribute('aria-labelledby','titoloSchedaCorso');
 
   const email=contatti.email || '';
   const informazioni=contatti.informazioni || 'Informazioni in arrivo.';
@@ -85,9 +81,9 @@ function apriSchedaCorso(nomeCorso,contatti,moduli){
   ` : '';
 
   overlay.innerHTML=`
-    <div class="course-info-modal" role="dialog" aria-modal="true">
-      <button class="course-info-close" type="button" aria-label="Chiudi">&times;</button>
-      <h3>${escapeHtml(nomeCorso)}</h3>
+    <div class="course-info-modal">
+      <button class="course-info-close" type="button" autofocus aria-label="Chiudi">&times;</button>
+      <h3 id="titoloSchedaCorso">${escapeHtml(nomeCorso)}</h3>
       <p class="course-info-text">${escapeHtml(informazioni)}</p>
 
       ${boxModuli}
@@ -108,30 +104,26 @@ function apriSchedaCorso(nomeCorso,contatti,moduli){
     }
   });
 
+  // Esc o gesto "indietro": il browser la chiude subito, poi si toglie dalla pagina
+  overlay.addEventListener('close',()=>overlay.remove());
+
   document.body.appendChild(overlay);
-  document.body.style.overflow='hidden';
+  overlay.showModal();
 }
 
 
-// istantanea: senza animazione (tasto Esc, o una scheda che ne sostituisce un'altra)
+// istantanea: senza animazione (una scheda che ne sostituisce un'altra)
 function chiudiSchedaCorso(istantanea=false){
   const overlayEsistente=document.querySelector('.course-info-overlay:not(.in-chiusura)');
   if(!overlayEsistente) return;
-  document.body.style.overflow='';
   if(istantanea===true){
-    overlayEsistente.remove();
+    overlayEsistente.close();
     return;
   }
+  // La finestra resta aperta il tempo della dissolvenza, poi si chiude (il focus torna alla scheda del corso)
   overlayEsistente.classList.add('in-chiusura');
-  setTimeout(()=>overlayEsistente.remove(),180);
+  setTimeout(()=>overlayEsistente.close(),180);
 }
-
-
-document.addEventListener('keydown',evento=>{
-  if(evento.key==='Escape'){
-    chiudiSchedaCorso(true);
-  }
-});
 
 
 inizializzaCorsi();

@@ -47,6 +47,7 @@ function aggiungiAltriLoghi(contenitore,evento){
     const img=document.createElement('img');
     img.alt='Logo partner '+(indice+1);
     img.decoding='async';
+    img.loading='lazy'; // i loghi stanno nella parte che si apre: si scaricano solo quando servono
     img.addEventListener('error',()=>{
       img.remove();
       if(!fila.children.length) gruppo.remove();
@@ -108,9 +109,9 @@ function htmlFinestre(){
   const facebook=escapeHtml(INFO_ASSOCIAZIONE.facebook);
   const linkEmail=`<a class="email-link" href="mailto:${email}">${email}</a>`;
   return `
-<div class="legal-overlay" id="chiSiamoOverlay" role="dialog" aria-modal="true" aria-labelledby="titoloChiSiamo">
+<dialog class="legal-overlay" id="chiSiamoOverlay" aria-labelledby="titoloChiSiamo">
   <div class="legal-box">
-    <button type="button" class="legal-close-btn" onclick="chiudiScheda()" aria-label="Chiudi">&times;</button>
+    <button type="button" class="legal-close-btn" autofocus onclick="chiudiScheda()" aria-label="Chiudi">&times;</button>
     <h2 id="titoloChiSiamo">Chi siamo</h2>
     <p><strong>L’Angolo di Amelie</strong> è un’associazione culturale che promuove incontri,
       proiezioni, serate, laboratori e attività dedicate alla musica, alla fotografia, alla natura
@@ -125,11 +126,11 @@ function htmlFinestre(){
     <p><a class="statuto-btn" href="statuto.pdf" download="statuto.pdf" aria-label="Scarica lo statuto in PDF">Statuto</a></p>
     <button type="button" class="legal-close" onclick="chiudiScheda()">Chiudi</button>
   </div>
-</div>
+</dialog>
 
-<div class="legal-overlay" id="contattiOverlay" role="dialog" aria-modal="true" aria-labelledby="titoloContatti">
+<dialog class="legal-overlay" id="contattiOverlay" aria-labelledby="titoloContatti">
   <div class="legal-box">
-    <button type="button" class="legal-close-btn" onclick="chiudiContatti()" aria-label="Chiudi">&times;</button>
+    <button type="button" class="legal-close-btn" autofocus onclick="chiudiContatti()" aria-label="Chiudi">&times;</button>
     <h2 id="titoloContatti">Contatti</h2>
     <p>${indirizzo}</p>
     <p>Email: ${linkEmail}</p>
@@ -139,11 +140,11 @@ function htmlFinestre(){
     </p>
     <button type="button" class="legal-close" onclick="chiudiContatti()">Chiudi</button>
   </div>
-</div>
+</dialog>
 
-<div class="legal-overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-label="Informative">
+<dialog class="legal-overlay" id="legalOverlay" aria-label="Informative">
   <div class="legal-box">
-    <button type="button" class="legal-close-btn" onclick="chiudiLegal()" aria-label="Chiudi">&times;</button>
+    <button type="button" class="legal-close-btn" autofocus onclick="chiudiLegal()" aria-label="Chiudi">&times;</button>
     <div id="privacyContent">
       <h2>Privacy Policy</h2>
       <p>La presente informativa descrive il trattamento dei dati personali effettuato tramite il sito
@@ -191,28 +192,25 @@ function htmlFinestre(){
     </div>
     <button type="button" class="legal-close" onclick="chiudiLegal()">Chiudi</button>
   </div>
-</div>`;
+</dialog>`;
 }
 
-let elementoPrimaDellaFinestra=null;
-
+// Le finestre sono elementi <dialog> nativi aperti con showModal(): il browser blocca la pagina dietro
+// (anche per chi usa la tastiera), gestisce Esc e il gesto "indietro" e riporta il focus al pulsante di partenza.
 function apriFinestra(id){
   const overlay=document.getElementById(id);
-  if(!overlay) return;
-  elementoPrimaDellaFinestra=document.activeElement;
+  if(!overlay || overlay.open) return;
   overlay.classList.remove('chiusura-istantanea');
-  overlay.classList.add('open');
-  const chiudi=overlay.querySelector('.legal-close-btn');
-  if(chiudi) chiudi.focus();
+  overlay.classList.add('open'); // prima la classe: senza, la finestra è ancora display:none e il focus non entra
+  overlay.showModal();
 }
 
 function chiudiFinestra(id,istantanea=false){
   const overlay=document.getElementById(id);
-  if(!overlay || !overlay.classList.contains('open')) return;
+  if(!overlay || !overlay.open) return;
   overlay.classList.toggle('chiusura-istantanea',istantanea);
   overlay.classList.remove('open');
-  if(elementoPrimaDellaFinestra && document.contains(elementoPrimaDellaFinestra)) elementoPrimaDellaFinestra.focus();
-  elementoPrimaDellaFinestra=null;
+  overlay.close();
 }
 
 function apriScheda(){apriFinestra('chiSiamoOverlay');}
@@ -238,12 +236,10 @@ function inizializzaComune(){
     });
   });
 
-  document.addEventListener('keydown',evento=>{
-    if(evento.key==='Escape'){
-      chiudiFinestra('chiSiamoOverlay',true);
-      chiudiFinestra('contattiOverlay',true);
-      chiudiFinestra('legalOverlay',true);
-    }
+  document.querySelectorAll('.legal-overlay').forEach(overlay=>{
+    // Esc o gesto "indietro": il browser chiude la finestra; qui si toglie l'animazione e si allinea la classe
+    overlay.addEventListener('cancel',()=>overlay.classList.add('chiusura-istantanea'));
+    overlay.addEventListener('close',()=>overlay.classList.remove('open'));
   });
 
   // Il logo in alto sparisce dopo 50px di scorrimento (uguale in tutte le pagine)

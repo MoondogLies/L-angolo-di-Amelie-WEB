@@ -3,7 +3,7 @@
   --logo-sito:url("L-angolo-di-Amelie_logo2.svg");
   --rosso:#c8102e;
   --rosso-scuro:#8e0b20;
-  --ambra:#b7791f;
+  --ambra:#945f14; /* abbastanza scuro da leggere bene il testo bianco piccolo (contrasto 5,4:1) */
   --bianco:#fff;
   --testo:#262626;
   --grigio:#6b6b6b;
@@ -13,6 +13,12 @@
   /* Curve di animazione condivise: ease-out per ciò che entra o risponde a un gesto, ease-in-out per ciò che si sposta */
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+/* Dove il browser lo supporta, il logo arriva in WebP (più leggero dell'SVG, che contiene immagini incorporate),
+   in versione normale o doppia per gli schermi ad alta densità. Il controllo @supports serve perché
+   una variabile con image-set() non supportato non tornerebbe all'SVG da sola. */
+@supports (background-image:image-set(url("L-angolo-di-Amelie_logo2-1x.webp") type("image/webp") 1x)){
+  :root{--logo-sito:image-set(url("L-angolo-di-Amelie_logo2-1x.webp") type("image/webp") 1x, url("L-angolo-di-Amelie_logo2-2x.webp") type("image/webp") 2x);}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
@@ -62,6 +68,11 @@ footer{background:var(--rosso-scuro);color:#fff;padding:34px 20px;text-align:cen
 /* Finestre: Chi siamo, Contatti, Privacy, Cookie */
 .legal-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65);}
 .legal-overlay.open{display:flex;}
+/* Le finestre sono elementi <dialog> nativi grandi quanto lo schermo: si tolgono margini, bordi e limiti predefiniti.
+   Lo sfondo scuro è quello della finestra stessa, quindi il ::backdrop del browser resta trasparente.
+   overscroll-behavior evita che lo scorrimento dentro la finestra faccia scorrere la pagina dietro. */
+dialog.legal-overlay,dialog.dona-overlay,dialog.course-info-overlay{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:inherit;overflow:auto;overscroll-behavior:contain;}
+dialog.legal-overlay::backdrop,dialog.dona-overlay::backdrop,dialog.course-info-overlay::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain;}
 .legal-box{position:relative;background:#fff;color:var(--testo);width:min(820px, 100%);max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.35);}
 .legal-box h2{color:var(--rosso);margin:0 0 18px;font-size:clamp(22px,3.5vw,30px);}
 .legal-box h3{color:var(--rosso-scuro);margin:22px 0 8px;font-size:1.1rem;}
