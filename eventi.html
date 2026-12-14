@@ -327,10 +327,11 @@ function creaCard(e){
   const ospiti=nomiOspiti.length ? `<span class="evento-ospiti">${etichettaOspiti}: ${escapeHtml(nomiOspiti.join(", "))}</span>` : "";
   const supporto=e.supporto ? `<div class="card-supporto"><img src="${escapeHtml(e.supporto)}" alt="Logo del sostenitore dell’evento" loading="lazy"></div>` : "";
   const logoAlto=e.logoAlto ? `<div class="card-logo-alto"><img src="${escapeHtml(e.logoAlto)}" alt="Logo della rassegna" loading="lazy"></div>` : "";
+  // Locandine con alt vuoto: il titolo è già scritto nella card, così i lettori di schermo non lo leggono due volte
   const usaSlideshow=Array.isArray(e.immagini)&&e.immagini.length>1;
   const media=usaSlideshow
-    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="${titolo}">`).join('')}</div>`
-    : `<img src="${escapeHtml(e.immagine)}" alt="${titolo}">`;
+    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="">`).join('')}</div>`
+    : `<img src="${escapeHtml(e.immagine)}" alt="">`;
 
   const card=document.createElement('article');
   card.className='evento-card'+(past?' past':'');

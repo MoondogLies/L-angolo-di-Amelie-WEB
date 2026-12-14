@@ -15,8 +15,9 @@ function inizializzaCorsi(){
     const contatti=corso.contatti || {};
     const moduli=Array.isArray(corso.moduli) ? corso.moduli : [];
 
+    // Immagine decorativa (alt vuoto): il nome del corso è già nel pulsante sotto
     card.innerHTML=`
-      <img src="${escapeHtml(corso.immagine)}" alt="${escapeHtml(nomeCorso)}" loading="lazy" decoding="async">
+      <img src="${escapeHtml(corso.immagine)}" alt="" loading="lazy" decoding="async">
       <div class="course-body">
         <button type="button" class="course-tag" aria-haspopup="dialog">${escapeHtml(nomeCorso)}</button>
         <p>${escapeHtml(corso.descrizione)}</p>

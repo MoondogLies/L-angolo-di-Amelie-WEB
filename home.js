@@ -44,12 +44,13 @@ function creaCardCarosello(e,i){
   // Priorità di download: la locandina della card che si vede per prima arriva subito,
   // quelle delle card ai lati (in parte nascoste) vengono scaricate dopo
   const priorita=i===currentIndex ? ' fetchpriority="high"' : ' fetchpriority="low"';
+  // Locandine con alt vuoto: il titolo è già scritto nella card, così i lettori di schermo non lo leggono due volte
   const usaSlideshow=Array.isArray(e.immagini)&&e.immagini.length>1;
   const media=usaSlideshow
-    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt="${titolo}"${indice===0 ? priorita : ' fetchpriority="low"'}>`).join('')}</div>`
+    ? `<div class="card-slideshow">${e.immagini.map((immagine,indice)=>`<img class="${indice===0?'attivo':''}" src="${escapeHtml(immagine)}" alt=""${indice===0 ? priorita : ' fetchpriority="low"'}>`).join('')}</div>`
     : (e.video
-      ? `<img class="card-video-poster" src="${escapeHtml(e.videoPoster || e.immagine)}" alt="${titolo}"${priorita}>`
-      : `<img src="${escapeHtml(e.immagine)}" alt="${titolo}"${priorita}>`);
+      ? `<img class="card-video-poster" src="${escapeHtml(e.videoPoster || e.immagine)}" alt=""${priorita}>`
+      : `<img src="${escapeHtml(e.immagine)}" alt=""${priorita}>`);
   // Il video non sta nella card: viene creato solo quando deve partire (vedi creaVideoCard)
   if(e.video && !usaSlideshow) card.dataset.video=e.video;
   // Zoom del trailer per nascondere le bande nere incise nel file (campo zoomVideo in eventi.js, tra 1 e 2)
