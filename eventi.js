@@ -258,12 +258,10 @@ const eventiCinema = [
     descrizione:
         'È la storia di tre amici adolescenti bloccati in un luogo ghiacciato in un centro norvegese per giovani richiedenti asilo. I tre adolescenti sognano cosa ci sia oltre la neve e il ghiaccio e decidono di escogitare un piano per scappare, attraversare la montagna e raggiungere un mondo dove i loro desideri possano essere realizzati. I loro continui tentativi di evadere dal rifugio si rivelano sempre inutili, proprio come le feste per il 18esimo compleanno, organizzate dal centro prima dell’inizio degli ordini di espulsione. Questa volta, però, il loro piano sembra perfetto e non destinato a fallire, fino a quando uno di loro s\'innamora.',
     ospiti: '',
-    immagine:
-        'https://images.squarespace-cdn.com/content/v1/5d5c376ffd05ea0001470e05/4857e971-fcaf-4e5e-a75e-bf1a6e972a59/A+Happy+Day+Still+1.jpg',
+    immagine: 'ahappyday.jpg',
     immagini: [],
     video: 'ahappyday.mp4',
-    videoPoster:
-        'https://images.squarespace-cdn.com/content/v1/5d5c376ffd05ea0001470e05/4857e971-fcaf-4e5e-a75e-bf1a6e972a59/A+Happy+Day+Still+1.jpg',
+    videoPoster: 'ahappyday.jpg',
     supporto: '',
     'altri loghi': [],
     rassegna: 'Novembre Nordico'
@@ -278,13 +276,11 @@ const eventiCinema = [
     descrizione:
         'Clara, una donna di 39 anni che ha lasciato la provincia dell\'ex Germania dell\'Est per costruirsi una vita indipendente a Berlino. Nella capitale insegna all\'università e sta completando il suo dottorato di ricerca in filosofia, destreggiandosi tra le ambizioni accademiche, una relazione con un suo studente e il rapporto complesso e intenso con la sua relatrice, Margot.',
     ospiti: '',
-    immagine:
-        'https://www.dffb.de/wp-content/uploads/2022/01/WETTER-Still-1.jpg',
+    immagine: 'tuttiparlanodeltempo.jpg',
     immagini: [],
     video: 'tuttiparlanodeltempo.mp4',
     zoomVideo: 1.13,
-    videoPoster:
-        'https://www.dffb.de/wp-content/uploads/2022/01/WETTER-Still-1.jpg',
+    videoPoster: 'tuttiparlanodeltempo.jpg',
     supporto: 'GoetheInstitut.png',
     'altri loghi': [
       'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
@@ -302,13 +298,11 @@ const eventiCinema = [
     descrizione:
         'Ernests (70 anni) e Alvine (64), due impiegati postali sposati, hanno sviluppato un piano per vincere un viaggio a Roma, ma la rapida progressione della malattia di Alzheimer di Alvine complica il loro piano.',
     ospiti: '',
-    immagine:
-        'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
+    immagine: 'apostcardfromrome.jpg',
     immagini: [],
     video: 'apostcardfromrome.mp4',
     zoomVideo: 1.35,
-    videoPoster:
-        'https://image.tmdb.org/t/p/original//AkTcO2NHobbz9pKXNxGVIpyeSf4.jpg',
+    videoPoster: 'apostcardfromrome.jpg',
     supporto: '',
     'altri loghi': [
       'citta-metropolitana-di-roma-capitale.svg', 'Comune-Monterotondo.png',
@@ -372,8 +366,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Impara a osservare la luce, comporre l’inquadramento e raccontare storie attraverso la fotografia.',
-    immagine:
-        'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+    immagine: 'corso-fotografia.jpg',
     contatti: {
       referente: 'Nome referente',
       email: 'massimo.fagioli@gmail.com',
@@ -386,8 +379,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Percorsi individuali per avvicinarsi allo strumento, alla lettura musicale e all’ascolto.',
-    immagine:
-        'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=80',
+    immagine: 'corso-pianoforte.jpg',
     contatti: {
       referente: 'Leonardo',
       email: 'info@angolodiamelie.it',
@@ -400,8 +392,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Scopri le tecniche di cura, potatura e coltivazione per creare e mantenere un bonsai nel tempo.',
-    immagine:
-        'https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=900&q=80',
+    immagine: 'corso-bonsai.jpg',
     contatti: {
       referente: 'Nome referente',
       email: 'bonsaiclubmonterotondo26@gmail.com',
@@ -414,8 +405,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Un percorso cinematografico articolato in tre moduli: sceneggiatura, regia e recitazione.',
-    immagine:
-        'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+    immagine: 'corso-cinema.jpg',
     contatti: {
       referente: 'Nome referente',
       email: 'info@angolodiamelie.it',
