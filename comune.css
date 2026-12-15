@@ -97,6 +97,9 @@ dialog.legal-overlay::backdrop,dialog.dona-overlay::backdrop,dialog.course-info-
 
 /* Rassegna: riga con icona del biglietto e nome, sopra il titolo della card.
    Il colore viene da coloriRassegne in eventi.js; senza colore si usa il rosso del sito. */
+/* Card di un evento in rassegna: data, titolo e pulsanti prendono il colore identitario della rassegna
+   (coloriRassegne in eventi.js). --accento-scuro è lo stesso colore scurito, per i pulsanti al passaggio del mouse. */
+.in-rassegna{--accento:var(--colore-rassegna);--accento-scuro:color-mix(in oklab,var(--colore-rassegna) 78%,black);--testo-accento:var(--testo-su-rassegna,#fff);}
 .riga-rassegna{display:inline-flex;align-items:center;gap:6px;margin:0;font-family:var(--font-dettagli);font-size:.68rem;font-weight:800;letter-spacing:1.2px;line-height:1.2;text-transform:uppercase;color:var(--scritta-rassegna,var(--rosso));}
 .riga-rassegna svg{width:20px;height:20px;flex:none;display:block;}
 .riga-rassegna .biglietto-forma{fill:var(--colore-rassegna,var(--rosso));}

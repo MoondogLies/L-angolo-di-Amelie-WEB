@@ -61,7 +61,10 @@ function aggiungiAltriLoghi(contenitore,evento){
 
 // Colore di una rassegna, da coloriRassegne in eventi.js (solo colori esadecimali, #abc o #aabbcc).
 // --colore-rassegna colora l'icona del biglietto; --scritta-rassegna è il colore del nome su fondo bianco
-// (se il colore è molto chiaro il nome diventa scuro, altrimenti non si leggerebbe).
+// (se il colore è molto chiaro il nome diventa scuro, altrimenti non si leggerebbe);
+// --testo-su-rassegna è il colore delle scritte sopra il colore della rassegna (data, pulsanti).
+// Lo stesso stile va anche sulla card intera (vedi coloreCardRassegna): così data, titolo e pulsanti
+// delle card di una rassegna prendono il suo colore identitario.
 function stileColoreRassegna(nome){
   const elenco=typeof coloriRassegne!=='undefined' && coloriRassegne ? coloriRassegne : {};
   const chiave=Object.keys(elenco).find(k=>k.trim().toLowerCase()===nome.toLowerCase());
@@ -70,7 +73,16 @@ function stileColoreRassegna(nome){
   if(!/^#[0-9a-f]{6}$/i.test(colore)) return '';
   const [r,g,b]=[1,3,5].map(i=>parseInt(colore.slice(i,i+2),16)/255).map(c=>c<=.03928 ? c/12.92 : ((c+.055)/1.055)**2.4);
   const chiaro=.2126*r+.7152*g+.0722*b>.4;
-  return `--colore-rassegna:${colore};--scritta-rassegna:${chiaro ? 'var(--testo)' : colore};`;
+  return `--colore-rassegna:${colore};--scritta-rassegna:${chiaro ? 'var(--testo)' : colore};--testo-su-rassegna:${chiaro ? 'var(--testo)' : '#fff'};`;
+}
+
+// Dà alla card di un evento il colore della sua rassegna (se ne ha uno in coloriRassegne).
+function coloreCardRassegna(card,evento){
+  const nome=evento && typeof evento.rassegna==='string' ? evento.rassegna.trim() : '';
+  const stile=nome ? stileColoreRassegna(nome) : '';
+  if(!stile) return;
+  card.classList.add('in-rassegna');
+  card.style.cssText+=stile;
 }
 
 // Riga della rassegna (campo 'rassegna' dell'evento in eventi.js): icona del biglietto + nome, sopra il titolo.

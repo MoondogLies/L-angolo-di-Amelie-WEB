@@ -41,6 +41,7 @@ function creaCardCarosello(e,i){
   const card=document.createElement('article');
   card.className='card'+(past?' past':'');
   card.dataset.index=i;
+  coloreCardRassegna(card,e);
   // Priorità di download: la locandina della card che si vede per prima arriva subito,
   // quelle delle card ai lati (in parte nascoste) vengono scaricate dopo
   const priorita=i===currentIndex ? ' fetchpriority="high"' : ' fetchpriority="low"';
