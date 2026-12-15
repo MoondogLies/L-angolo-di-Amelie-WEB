@@ -89,7 +89,7 @@ const videoInEvidenza = {
 // pagina eventi il nome viene scritto scuro per restare leggibile. Una rassegna
 // che non è in elenco usa il rosso del sito.
 const coloriRassegne = {
-  'Il favoloso cinema di Amélie': '#c8102e',
+  'Il favoloso cinema di Amélie': '#2e7a57', // verde della brochure schiarito (prima era il rosso del sito, #c8102e)
   'Novembre Nordico': '#1d5b8f'
 };
 
