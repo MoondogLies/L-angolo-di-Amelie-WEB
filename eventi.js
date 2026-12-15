@@ -303,7 +303,7 @@ const eventiCinema = [
     video: 'apostcardfromrome.mp4',
     zoomVideo: 1.35,
     videoPoster: 'apostcardfromrome.webp',
-    supporto: '',
+    supporto: 'nacionalais-kino-centrs.webp',
     'altri loghi': [
       'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
       'icm.webp'
