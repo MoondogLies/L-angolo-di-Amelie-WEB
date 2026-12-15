@@ -379,7 +379,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Percorsi individuali per avvicinarsi allo strumento, alla lettura musicale e all’ascolto.',
-    immagine: 'corso-pianoforte.webp',
+    immagine: 'corso-pianoforte.webp?v=20261215',
     contatti: {
       referente: 'Leonardo',
       email: 'info@angolodiamelie.it',
@@ -392,7 +392,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Scopri le tecniche di cura, potatura e coltivazione per creare e mantenere un bonsai nel tempo.',
-    immagine: 'corso-bonsai.webp',
+    immagine: 'corso-bonsai.webp?v=20261215',
     contatti: {
       referente: 'Nome referente',
       email: 'bonsaiclubmonterotondo26@gmail.com',
@@ -405,7 +405,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Un percorso cinematografico articolato in tre moduli: sceneggiatura, regia e recitazione.',
-    immagine: 'corso-cinema.webp',
+    immagine: 'corso-cinema.webp?v=20261215',
     contatti: {
       referente: 'Nome referente',
       email: 'info@angolodiamelie.it',
