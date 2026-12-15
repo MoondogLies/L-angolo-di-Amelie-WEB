@@ -366,7 +366,7 @@ const corsi = [
     titolo: '',
     descrizione:
         'Impara a osservare la luce, comporre l’inquadramento e raccontare storie attraverso la fotografia.',
-    immagine: 'corso-fotografia.webp',
+    immagine: 'corso-fotografia.webp?v=20261215',
     contatti: {
       referente: 'Nome referente',
       email: 'massimo.fagioli@gmail.com',
