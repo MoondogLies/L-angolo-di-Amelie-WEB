@@ -42,6 +42,12 @@ body.card-aperta .card-sfondo{opacity:1;visibility:visible;pointer-events:auto;t
 }
 .intro-logo{width:min(86vw,640px);height:clamp(160px,34vh,380px);background-image:var(--logo-sito);background-size:contain;background-repeat:no-repeat;background-position:center;animation:comparsaLogo .6s var(--ease-out) both;}
 @keyframes comparsaLogo{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* Versione cartoon dell'intro: lo stesso logo, con ritratto e lettere che entrano a rimbalzo
+   (L-angolo-di-Amelie_logo2-animato.svg, generato da strumenti/genera-logo-animato.py; l'ultimo fotogramma è identico al logo).
+   Solo per l'apertura normale e solo se il movimento non è ridotto: altrimenti resta il logo fermo con la dissolvenza. */
+@media(prefers-reduced-motion:no-preference){
+  .intro-overlay:not(.presentazione) .intro-logo{background-image:url("L-angolo-di-Amelie_logo2-animato.svg");animation:none;}
+}
 .card h3,.page-title h2,.section-title h2,.course-card h3{font-family:var(--font-titoli);}
 small,p,span,a,button,.card-date,.card-ospiti,.card p,.place,.course-card p,.social-caption,.hint,.footer-links a{font-family:var(--font-dettagli);}
 main{width:100%;max-width:3840px;margin:0 auto;padding:calc(clamp(160px, 12vw, 200px) + 28px) 18px 70px;flex:1;}
