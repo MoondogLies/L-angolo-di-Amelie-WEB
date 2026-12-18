@@ -63,8 +63,8 @@ const videoInEvidenza = {
   titolo: 'Il Favoloso Cinema di Amélie',  // facoltativo, es. 'Il nostro anno
                                            // insieme'
   descrizione: '',  // facoltativo, testo breve sotto al titolo
-  video: 'il-favoloso-cinema-di-amelie.mp4',  // es. 'video-associazione.mp4'
-  poster: 'il-favoloso-cinema-anteprima.webp'  // facoltativo: immagine mostrata
+  video: 'il-favoloso-cinema-di-amelie.mp4?v=2',  // es. 'video-associazione.mp4'
+  poster: 'il-favoloso-cinema-anteprima.webp?v=2'  // facoltativo: immagine mostrata
                                            // prima dell'avvio, es. 'foto.webp'
 };
 
