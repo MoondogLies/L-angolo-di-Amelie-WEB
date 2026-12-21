@@ -1,0 +1,85 @@
+# Lancio del sito: il 27 dicembre 2026 alle 9:00 (ora italiana) la pagina "Prossimamente"
+# viene sostituita dal sito completo (vedi strumenti/lancio.sh).
+#
+# GitHub a volte avvia i lavori programmati con qualche minuto di ritardo, per questo
+# ci sono più partenze: la prima che arriva aspetta le 9:00 in punto e pubblica,
+# le altre vedono che il sito è già online e non fanno niente.
+#
+# Per provarlo senza pubblicare niente: scheda Actions > "Lancio del sito" > Run workflow
+# (con "prova" spuntato mostra solo cosa cambierebbe).
+name: Lancio del sito
+
+on:
+  schedule:
+    # Orari in UTC: 07:00 UTC = 8:00 in Italia (d'inverno).
+    - cron: '20 7 27 12 *'
+    - cron: '40 7 27 12 *'
+    - cron: '52 7 27 12 *'
+    - cron: '5 8 27 12 *'
+    - cron: '25 8 27 12 *'
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: 'Solo prova: mostra le modifiche senza pubblicarle'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: lancio-sito
+  cancel-in-progress: false
+
+jobs:
+  lancio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Solo il 27/12/2026
+        id: data
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then
+            echo "Non è il 2026: niente da fare."
+            echo "salta=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.data.outputs.salta != '1'
+        with:
+          ref: main
+
+      - name: Aspetta le 9:00 ora italiana
+        if: steps.data.outputs.salta != '1' && github.event_name == 'schedule'
+        run: |
+          ora_lancio=$(date -u -d '2026-12-27T08:00:00Z' +%s)
+          adesso=$(date -u +%s)
+          if [ "$adesso" -lt "$ora_lancio" ]; then
+            echo "Attendo $((ora_lancio - adesso)) secondi."
+            sleep $((ora_lancio - adesso))
+          fi
+          git pull --ff-only origin main
+
+      - name: Prepara il sito completo
+        if: steps.data.outputs.salta != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          bash strumenti/lancio.sh
+          git status --short
+
+      - name: Pubblica
+        if: steps.data.outputs.salta != '1' && (github.event_name == 'schedule' || inputs.prova == false)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "Niente da pubblicare."
+            exit 0
+          fi
+          git commit -m "Lancio del sito: online il sito completo al posto di \"Prossimamente\""
+          git push origin HEAD:main
+          # Chiede subito a GitHub Pages di ricostruire il sito
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Richiesta di build non riuscita: Pages ripubblica comunque dopo il push."
