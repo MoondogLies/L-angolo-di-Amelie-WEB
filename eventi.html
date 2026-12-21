@@ -321,7 +321,7 @@ function creaCard(e){
   const titolo=escapeHtml(e.titolo);
   const sottotitolo=e.tipo==="film"
     ? `di ${e.regia} · ${e.paese}`
-    : (e.tipo==="concorso" ? (e.sottotitolo || "Concorso di cortometraggi") : `Con ${e.artista}`);
+    : (e.tipo==="concorso" ? (e.sottotitolo || "") : `Con ${e.artista}`);
   const nomiOspiti=e.ospiti ? e.ospiti.split(",").map(nome=>nome.trim()).filter(Boolean) : [];
   const etichettaOspiti=nomiOspiti.length===1 ? "Ospite" : "Ospiti";
   const ospiti=nomiOspiti.length ? `<span class="evento-ospiti">${etichettaOspiti}: ${escapeHtml(nomiOspiti.join(", "))}</span>` : "";
@@ -347,7 +347,7 @@ function creaCard(e){
       ${ospiti}
       ${htmlRassegna(e)}
       <h3>${titolo}</h3>
-      <p class="sottotitolo">${escapeHtml(sottotitolo)}</p>
+      ${sottotitolo ? `<p class="sottotitolo">${escapeHtml(sottotitolo)}</p>` : ""}
       <p class="descrizione">${escapeHtml(e.descrizione || "La descrizione dell’evento sarà presto disponibile.")}</p>
     </div>
   `;

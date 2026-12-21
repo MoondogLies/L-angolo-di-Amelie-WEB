@@ -93,7 +93,8 @@ const cards=[...track.querySelectorAll('.card')];
 cards.forEach(card=>{
   const pulsante=card.querySelector('.trailer-pausa');
   if(!pulsante) return;
-  if(riduciMovimento.matches){card.dataset.trailerFermo='1';aggiornaPulsanteTrailer(card,'fermo');}
+  // Con "riduci movimento" o "risparmio dati" (navigator.connection esiste solo su Chrome/Android) il trailer parte solo col pulsante
+  if(riduciMovimento.matches || navigator.connection?.saveData){card.dataset.trailerFermo='1';aggiornaPulsanteTrailer(card,'fermo');}
   // Il pulsante non deve aprire la card né iniziare il trascinamento del carosello
   pulsante.addEventListener('pointerdown',evento=>evento.stopPropagation());
   pulsante.addEventListener('click',evento=>{
