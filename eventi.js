@@ -121,7 +121,7 @@ const eventiCinema = [
     titolo: 'FRAGOLE SELVATICHE',
     regia: 'Tatyana Pandurska',
     paese: 'Bulgaria',
-    data: '2027-02-07',
+    data: '2027-02-21',
     ora: '17:00',
     descrizione:
         'Racconta la storia di Daphne Bello (interpretata da Vanina Kondova), un’architetta di New York sovraffaticata che torna nelle montagne dei Rodopi, in Bulgaria, per ereditare la vecchia casa della nonna.',
@@ -142,7 +142,7 @@ const eventiCinema = [
     titolo: 'BOLLA DI SAPONE',
     regia: 'Shinji Higashi',
     paese: 'Giappone',
-    data: '2027-02-21',
+    data: '2027-02-07',
     ora: '17:00',
     descrizione:
         'Il protagonista è Izumi (interpretata da Kento Hayashi), un giovane abbandonato dai genitori che vive di furti e aggressioni. Dopo un tentato omicidio, fugge in un villaggio rurale (Shiiba Village, prefettura di Miyazaki), dove soccorre un’anziana signora ferita (Etsuko Ichihara), e viene scambiato per suo nipote, iniziando un percorso di redenzione.',
@@ -179,28 +179,6 @@ const eventiCinema = [
     'altri loghi': [
       'nationalfilmhungary.webp', 'citta-metropolitana-di-roma-capitale.webp',
       'Comune-Monterotondo.webp', 'icm.webp'
-    ],
-    rassegna: 'Il favoloso cinema di Amélie',
-  },
-  {
-    tipo: 'film',
-    titolo: 'JOLANTA',
-    regia: 'Geraldine Ottier',
-    paese: '',
-    data: '2027-01-24',
-    ora: '19:30',
-    descrizione:
-        'Irena Sendler era un\'infermiera e assistente sociale polacca.Durante l\'occupazione nazista della Polonia, nella Seconda guerra mondiale, fece uscire di nascosto dal Ghetto di Varsavia più di 2.500 bambini ebrei. Diede loro nuove identità e li affidò a famiglie polacche e a conventi. Il nome vero di ogni bambino lo scriveva su un foglietto, e seppelliva i foglietti in scatole di latta perché un giorno i bambini potessero riprendersi la loro identità. Dopo la guerra si dedicò a riportare quei bambini dai parenti sopravvissuti. Per tutta la missione usò il nome in codice "Jolanta", che proteggeva la sua identità mentre agiva contro il regime. Da qui viene il titolo.',
-    ospiti: 'Geraldine Ottier',
-    immagine: 'jolanta.webp',
-    immagini: [],
-    video: '',
-    zoomVideo: '',
-    videoPoster: 'jolanta.webp',
-    supporto: '',
-    'altri loghi': [
-      'citta-metropolitana-di-roma-capitale.webp', 'Comune-Monterotondo.webp',
-      'icm.webp'
     ],
     rassegna: 'Il favoloso cinema di Amélie',
   },
@@ -343,10 +321,10 @@ const eventiConcorsi = [{
   data: '2027-04-23',
   ora: '20:30',
   descrizione:
-      'Serata dedicata alla proiezione di due cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo e “Una notte ancora” di Carmelo Segreto. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
-  ospiti: 'Matteo Cirillo, Carmelo Segreto',
+      'Serata dedicata alla proiezione di tre cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo, “Una notte ancora” di Carmelo Segreto e “Jolanta” di Geraldine Ottier. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
+  ospiti: 'Matteo Cirillo, Carmelo Segreto, Geraldine Ottier',
   immagine: '',
-  immagini: ['pinocchioreborn.webp', 'unanotteancora.webp'],
+  immagini: ['pinocchioreborn.webp', 'unanotteancora.webp', 'jolanta.webp'],
   video: '',
   videoPoster: '',
   supporto: '',
