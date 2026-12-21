@@ -321,7 +321,7 @@ const eventiConcorsi = [{
   data: '2027-04-23',
   ora: '20:30',
   descrizione:
-      'Serata dedicata alla proiezione di tre cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo, “Una notte ancora” di Carmelo Segreto e “Jolanta” di Geraldine Ottier, ispirato alla storia di Irena Sendler, l’infermiera polacca che durante l’occupazione nazista salvò più di 2.500 bambini ebrei dal Ghetto di Varsavia. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
+      'Serata dedicata alla proiezione di tre cortometraggi selezionati per Amelie in Corto: “Pinocchio Reborn” di Matteo Cirillo, “Una notte ancora” di Carmelo Segreto e “Jolanta” di Geraldine Ottier. Un incontro per scoprire nuove voci del cinema indipendente e sostenere la creatività emergente.',
   ospiti: 'Matteo Cirillo, Carmelo Segreto, Geraldine Ottier',
   immagine: '',
   immagini: ['pinocchioreborn.webp', 'unanotteancora.webp', 'jolanta.webp'],
