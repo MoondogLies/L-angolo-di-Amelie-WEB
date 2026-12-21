@@ -36,13 +36,9 @@ function inizializzaCorsi(){
 }
 
 
+// Solo la data, senza ora; 'da definire' se manca
 function formattaDataBreve(iso){
-  if(!iso) return 'da definire';
-
-  const data=new Date(iso+'T00:00:00');
-  const mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-
-  return `${data.getDate()} ${mesi[data.getMonth()]} ${data.getFullYear()}`;
+  return iso ? formattaData(iso) : 'da definire';
 }
 
 
