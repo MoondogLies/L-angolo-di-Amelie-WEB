@@ -786,9 +786,8 @@ function voloLogoNellHeader(durata){
   const logo=introOverlay.querySelector('.intro-logo');
   const logoHeader=document.querySelector('header .logo-bg');
   if(!logo || !logoHeader || !logo.animate) return null;
-  if(parseFloat(getComputedStyle(logoHeader).opacity)<.5) return null; // header già sfumato dallo scroll
   const da=rettangoloImmagineLogo(logo), a=rettangoloImmagineLogo(logoHeader);
-  if(!da.larghezza || !a.larghezza) return null;
+  if(!da.larghezza || !a.larghezza || a.cy<0) return null; // a.cy<0: logo dell'header già scorso fuori dallo schermo
   // se l'intro viene saltata mentre il logo sta ancora salendo, si parte dalla sua posizione senza lo spostamento in corso
   const spostamentoInCorso=new DOMMatrixReadOnly(getComputedStyle(logo).transform==='none' ? undefined : getComputedStyle(logo).transform).m42;
   const dx=a.cx-da.cx, dy=a.cy-(da.cy-spostamentoInCorso);
