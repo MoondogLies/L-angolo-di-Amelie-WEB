@@ -253,14 +253,6 @@ function inizializzaComune(){
     overlay.addEventListener('cancel',()=>overlay.classList.add('chiusura-istantanea'));
     overlay.addEventListener('close',()=>overlay.classList.remove('open'));
   });
-
-  // Il logo in alto sparisce dopo 50px di scorrimento (uguale in tutte le pagine)
-  const logoBg=document.getElementById('logoBg');
-  if(logoBg){
-    const aggiornaLogo=()=>{logoBg.style.opacity=window.scrollY>50?'0':'1';};
-    window.addEventListener('scroll',aggiornaLogo,{passive:true});
-    aggiornaLogo();
-  }
 }
 
 // DATI PER GOOGLE (schema.org): descrivono gli eventi ai motori di ricerca, non si vedono nella pagina.
